@@ -7,6 +7,8 @@ fll-live-boot (20261006.4) UNRELEASED; urgency=medium
   * fll_homectl: put the live user's ssh key into the homed user record.
     fll_sshd wrote it to /.ssh while the encrypted home was locked, and
     the key was refused once the home was open.
+  * fll_homectl: give homectl --member-of only the groups that exist in
+    the image.
 
  -- Stefan Lippers-Hollmann <s.l-h@gmx.de>  Fri, 16 Oct 2026 00:14:20 +0200
 

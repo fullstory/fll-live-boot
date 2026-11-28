@@ -22,7 +22,9 @@ HOME_IMAGE="/home/${FLL_LIVE_USER}.home"
 PUBKEY_SAVED="/home/${FLL_LIVE_USER}.home.public"
 PRIVKEY_SAVED="/home/${FLL_LIVE_USER}.home.private"
 
-FLL_LIVE_USER_GROUPS=$(echo "${FLL_LIVE_USER_GROUPS}" | sed -e 's/\s/,/g')
+FLL_LIVE_USER_GROUPS=$(for group in ${FLL_LIVE_USER_GROUPS}; do
+	getent group "${group}" >/dev/null && echo "${group}"
+done | paste -sd,)
 
 KEYSRC="${CREDENTIALS_DIRECTORY}/fll.ssh.authorized_keys"
 [ -s "${KEYSRC}" ] || KEYSRC="/var/lib/fll/ssh_authorized_keys"
