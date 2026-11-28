@@ -1,7 +1,4 @@
-fll-live-boot (20261006.4) UNRELEASED; urgency=medium
-
-  [ Stefan Lippers-Hollmann ]
-  * NOT RELEASED YET
+fll-live-boot (20261006.4) unstable; urgency=medium
 
   [ Kel Modderman ]
   * fll_homectl: put the live user's ssh key into the homed user record.
