@@ -24,6 +24,10 @@ PRIVKEY_SAVED="/home/${FLL_LIVE_USER}.home.private"
 
 FLL_LIVE_USER_GROUPS=$(echo "${FLL_LIVE_USER_GROUPS}" | sed -e 's/\s/,/g')
 
+KEYSRC="${CREDENTIALS_DIRECTORY}/fll.ssh.authorized_keys"
+[ -s "${KEYSRC}" ] || KEYSRC="/var/lib/fll/ssh_authorized_keys"
+[ -s "${KEYSRC}" ] || KEYSRC=""
+
 # The initramfs bind-mounts the persistent @home over /home, and names the LUKS
 # mapper 'fll-persist' when the persist partition is encrypted.
 if mountpoint -q /home && [ ! -e /dev/mapper/fll-persist ]; then
@@ -88,6 +92,7 @@ case "${HOMECTL_STATE}" in
 				--session-launcher="${FLL_XSESSION}" \
 				--session-type="${FLL_XTYPE}" \
 				--auto-login="${HOMECTL_AUTOLOGIN}" \
+				${KEYSRC:+--ssh-authorized-keys=@"${KEYSRC}"} \
 				${STORAGE_ARGS}
 		if [ "$?" = "0" ]; then
 			# Persist the keypair beside the home image so homed can re-sign and
