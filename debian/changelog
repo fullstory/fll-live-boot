@@ -1,9 +1,5 @@
-fll-live-boot (20261206.1) UNRELEASED; urgency=medium
+fll-live-boot (20261206.1) unstable; urgency=medium
 
-  [ Stefan Lippers-Hollmann ]
-  * NOT RELEASED YET
-
-  [ Kel Modderman ]
   * fll-home: create the live user before any login can start, so
     autologin no longer races it.
 
