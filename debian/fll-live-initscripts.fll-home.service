@@ -4,7 +4,7 @@ Description=Live User Home Service
 DefaultDependencies=no
 Before=shutdown.target
 Conflicts=shutdown.target
-Before=systemd-homed-activate.service
+Before=systemd-homed-activate.service systemd-user-sessions.service
 After=fll-locales.service systemd-homed.service
 
 [Service]
