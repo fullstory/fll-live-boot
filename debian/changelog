@@ -6,6 +6,8 @@ fll-live-boot (20261221.1) UNRELEASED; urgency=medium
   [ Kel Modderman ]
   * fll_adduser: the live user's face is the Ψαμάθη Fred emblem, and
     Plasma now shows it: it reads .face.icon, not .face.
+  * fll_home: the live user's picture is the round Fred, also on the
+    login screen, and a systemd-homed live user gets it too.
 
  -- Kel Modderman <kelvmod@gmail.com>  Mon, 21 Dec 2026 15:28:35 +1000
 

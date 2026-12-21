@@ -1,9 +1,5 @@
 #!/bin/sh
 
-# use fred for .face; Plasma reads .face.icon
-cp /usr/share/icons/hicolor/scalable/emblems/emblem-aptosid.svg /etc/skel/.face
-ln -sf .face /etc/skel/.face.icon
-
 adduser --disabled-password --gecos "${FLL_LIVE_USER}" "${FLL_LIVE_USER}"
 
 # Create sudoers.d snippet
