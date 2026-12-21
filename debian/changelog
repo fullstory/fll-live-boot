@@ -1,8 +1,13 @@
-fll-live-boot (20261206.2) UNRELEASED; urgency=medium
+fll-live-boot (20261221.1) UNRELEASED; urgency=medium
 
+  [ Stefan Lippers-Hollmann ]
   * NOT RELEASED YET
 
- -- Stefan Lippers-Hollmann <s.l-h@gmx.de>  Sun, 06 Dec 2026 05:33:12 +0100
+  [ Kel Modderman ]
+  * fll_adduser: the live user's face is the Ψαμάθη Fred emblem, and
+    Plasma now shows it: it reads .face.icon, not .face.
+
+ -- Kel Modderman <kelvmod@gmail.com>  Mon, 21 Dec 2026 15:28:35 +1000
 
 fll-live-boot (20261206.1) unstable; urgency=medium
 
