@@ -308,7 +308,7 @@ setup_desktop() {
 			. /etc/default/keyboard
 			cursor_theme=$(sed -n 's/^cursor_theme=//p' /etc/xdg/lxqt/session.conf)
 			cursor_size=$(sed -n 's/^cursor_size=//p' /etc/xdg/lxqt/session.conf)
-			wallpaper=/usr/share/wallpapers/aptosid-nemesis-wide.png
+			wallpaper=/usr/share/wallpapers/aptosid-psamathe.png
 			wayland_dir=/usr/share/lxqt/wayland
 			skel_wayland=/etc/skel/.config/lxqt/wayland
 			mkdir -p "${skel_wayland}"
