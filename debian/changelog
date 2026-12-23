@@ -1,9 +1,5 @@
-fll-live-boot (20261222.1) UNRELEASED; urgency=medium
+fll-live-boot (20261222.1) unstable; urgency=medium
 
-  [ Stefan Lippers-Hollmann ]
-  * NOT RELEASED YET
-
-  [ Kel Modderman ]
   * initscripts: tuigreet uses yellow and white instead of magenta and
     cyan, to match the Psamathe wallpaper.
   * initscripts: LXQt's Wayland compositors use the Psamathe wallpaper,
