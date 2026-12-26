@@ -171,7 +171,7 @@ setup_desktop() {
 			DESKTOP_FILE="${1}"
 			;;
 		*)
-			if [ "${1#*-*}" = "x11" ]; then
+			if [ "${1#*-*}" = "x11" ] || [ "${1}" = "lxqt-openbox" ]; then
 				DESKTOP_FILE=$(find /usr/share/xsessions -type f -iname "${1%-*}*.desktop" \
 					| sort | head -n 1)
 			elif [ "${1#*-*}" = "wayland" ]; then
