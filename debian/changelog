@@ -1,8 +1,13 @@
-fll-live-boot (20261222.2) UNRELEASED; urgency=medium
+fll-live-boot (20261227.1) UNRELEASED; urgency=medium
 
+  [ Stefan Lippers-Hollmann ]
   * NOT RELEASED YET
 
- -- Stefan Lippers-Hollmann <s.l-h@gmx.de>  Wed, 23 Dec 2026 08:30:55 +0100
+  [ Kel Modderman ]
+  * fll_desktop: without desktop=, the image's default session starts,
+    not the last one in the alphabet (Openbox on LXQt and LXDE).
+
+ -- Kel Modderman <kelvmod@gmail.com>  Sun, 27 Dec 2026 05:16:08 +1000
 
 fll-live-boot (20261222.1) unstable; urgency=medium
 

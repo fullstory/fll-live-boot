@@ -392,6 +392,9 @@ for desktop_file in /usr/share/*sessions/*.desktop; do
 	[ -f "${desktop_file}" ] && setup_desktop "${desktop_file}"
 done
 
+# the image's own default, then desktop=
+[ -z "${FLL_LIVE_DESKTOP}" ] || setup_desktop "${FLL_LIVE_DESKTOP}"
+
 # setup active desktop
 for opt in $(cat /proc/cmdline); do
 	opt="${opt#fll.}"
