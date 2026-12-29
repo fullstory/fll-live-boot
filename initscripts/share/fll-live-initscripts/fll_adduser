@@ -1,6 +1,17 @@
 #!/bin/sh
 
+HOME_DIR="/home/${FLL_LIVE_USER}"
+HOME_NEW=""
+[ -d "${HOME_DIR}" ] || HOME_NEW="yes"
+
 adduser --disabled-password --gecos "${FLL_LIVE_USER}" "${FLL_LIVE_USER}"
+
+# a persisted home keeps the picture it has
+if [ -n "${HOME_NEW}" ] && [ -r "${face}" ]; then
+	install -m 644 -o "${FLL_LIVE_USER}" -g "${FLL_LIVE_USER}" "${face}" "${HOME_DIR}/.face"
+	ln -s .face "${HOME_DIR}/.face.icon"
+	chown -h "${FLL_LIVE_USER}:" "${HOME_DIR}/.face.icon"
+fi
 
 # Create sudoers.d snippet
 if [ ! -e "/etc/sudoers.d/15_${FLL_LIVE_USER}" ]; then

@@ -30,8 +30,6 @@ fi
 face=/usr/share/plasma/avatars/Fred.png
 [ -r "${face}" ] || face=/usr/share/icons/hicolor/scalable/emblems/emblem-aptosid.svg
 if [ -r "${face}" ]; then
-	cp "${face}" /etc/skel/.face
-	ln -sf .face /etc/skel/.face.icon
 	install -D -m 644 "${face}" "/var/lib/AccountsService/icons/${FLL_LIVE_USER}"
 fi
 

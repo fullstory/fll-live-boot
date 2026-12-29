@@ -21,12 +21,6 @@ setup_displaymanager() {
 			else
 				sed -i "s/^#*WaylandEnable=.*/#WaylandEnable=false/" /etc/gdm3/daemon.conf
 			fi
-
-			# preselect the xsession
-			cat > /etc/skel/.dmrc <<EOF
-[Desktop]
-Session=${FLL_DM_SESSION}
-EOF
 			;;
 		lightdm)
 			# set autologin user and set timeout to zero
