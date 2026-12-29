@@ -222,33 +222,6 @@ setup_desktop() {
 	FLL_XTYPE="${DESKTOP_XTYPE}"
 
 	case "${FLL_XSESSION}" in
-		lxqt-wayland)
-			# Hack to set initial dark theme
-			mkdir -p /etc/skel/.config/labwc
-			sed -e 's/Vent/Vent-dark/' \
-				/usr/share/lxqt/wayland/labwc/rc.xml \
-				> /etc/skel/.config/labwc/rc.xml
-			# startlxqtwayland runs labwc with -C ~/.config/labwc, so it
-			# never reads /etc/xdg/labwc/environment. Seed the cursor from
-			# lxqt's [Mouse] section so the wayland session matches the rest.
-			sed -n	-e 's/^cursor_size=/XCURSOR_SIZE=/p' \
-				-e 's/^cursor_theme=/XCURSOR_THEME=/p' \
-				/etc/xdg/lxqt/session.conf \
-				> /etc/skel/.config/labwc/environment
-
-			# Override startlxqtwayland's first-login defaults (it guesses the
-			# keymap from $LANG and ships the LXQt wallpaper): add the live
-			# keyboard to the environment seeded above and a wallpaper autostart
-			# (the dir now exists, so startlxqtwayland won't copy its own).
-			. /etc/default/keyboard
-			printf 'XKB_DEFAULT_LAYOUT=%s\nXKB_DEFAULT_VARIANT=%s\nXKB_DEFAULT_MODEL=%s\nXKB_DEFAULT_OPTIONS=%s\n' \
-				"${XKBLAYOUT}" "${XKBVARIANT}" "${XKBMODEL}" "${XKBOPTIONS}" \
-				>> /etc/skel/.config/labwc/environment
-			[ -f /usr/share/lxqt/wayland/labwc/autostart ] && \
-				sed "s#/usr/share/lxqt/wallpapers/[^ \"]*\.png#/usr/share/wallpapers/aptosid-psamathe.png#g" \
-					/usr/share/lxqt/wayland/labwc/autostart \
-					> /etc/skel/.config/labwc/autostart
-			;;
 		labwc)
 			. /etc/default/keyboard
 			if [ "${XKBVARIANT}" ]; then
@@ -265,7 +238,7 @@ EOF
 			;;
 		hyprland|hyprland-uwsm)
 			# Hyprland reads its default config from /etc/xdg/hypr/hyprland.lua
-			# (shipped by aptosid-settings-hyprland), so /etc/skel needs no
+			# (shipped by aptosid-settings-hyprland), so it needs no
 			# seeding. That config leaves kb_layout empty; the shared helper
 			# writes the live keyboard layout into a uwsm env drop-in as
 			# XKB_DEFAULT_* (the same helper calamares runs post-install).
@@ -299,7 +272,7 @@ done
 # activated pipewire/portals under graphical-session.target). Any session opts
 # in just by providing that variant -- Hyprland, Sway, labwc and cage kiosks
 # alike, with no per-compositor list to maintain here. FLL_XSESSION is left
-# as-is for the skel config above; only the display manager session changes.
+# as-is, only the display manager session changes.
 FLL_DM_SESSION="${FLL_XSESSION}"
 if [ -f "/usr/share/wayland-sessions/${FLL_XSESSION}-uwsm.desktop" ]; then
 	FLL_DM_SESSION="${FLL_XSESSION}-uwsm"
