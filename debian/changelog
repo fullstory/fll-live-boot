@@ -10,6 +10,8 @@ fll-live-boot (20261229.1) UNRELEASED; urgency=medium
     Wayland.
   * The user's picture goes into the home, no longer into /etc/skel.
   * fll_desktop: no .dmrc, GDM does not read it.
+  * fll_desktop: LXQt on Wayland runs on labwc only, drop the settings
+    for KWin, Hyprland, Miriway, sway and Wayfire.
 
  -- Kel Modderman <kelvmod@gmail.com>  Tue, 29 Dec 2026 12:37:34 +1000
 
