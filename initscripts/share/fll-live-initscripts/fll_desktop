@@ -222,19 +222,7 @@ setup_desktop() {
 	FLL_XTYPE="${DESKTOP_XTYPE}"
 
 	case "${FLL_XSESSION}" in
-		lxqt)
-			# set window_manager=openbox
-			mkdir -p /etc/skel/.config/lxqt
-			cp /etc/xdg/lxqt/session.conf \
-				/etc/skel/.config/lxqt/session.conf
-			;;
 		lxqt-wayland)
-			# Solve a chicken and egg problem: preselect wayland compositor
-			# or else startlxqt launches lxqt session preferences dialog on
-			# first login
-			mkdir -p /etc/skel/.config/lxqt
-			cp /etc/xdg/lxqt/session.conf \
-				/etc/skel/.config/lxqt/session.conf
 			# Hack to set initial dark theme
 			mkdir -p /etc/skel/.config/labwc
 			sed -e 's/Vent/Vent-dark/' \

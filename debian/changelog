@@ -14,6 +14,8 @@ fll-live-boot (20261229.1) UNRELEASED; urgency=medium
     for KWin, Hyprland, Miriway, sway and Wayfire.
   * fll_desktop: no copy of sway's config in /etc/skel, sway finds it
     itself.
+  * fll_desktop: no copy of LXQt's session.conf in /etc/skel, LXQt reads
+    it from /etc/xdg.
 
  -- Kel Modderman <kelvmod@gmail.com>  Tue, 29 Dec 2026 12:37:34 +1000
 
