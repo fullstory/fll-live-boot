@@ -12,6 +12,8 @@ fll-live-boot (20261229.1) UNRELEASED; urgency=medium
   * fll_desktop: no .dmrc, GDM does not read it.
   * fll_desktop: LXQt on Wayland runs on labwc only, drop the settings
     for KWin, Hyprland, Miriway, sway and Wayfire.
+  * fll_desktop: no copy of sway's config in /etc/skel, sway finds it
+    itself.
 
  -- Kel Modderman <kelvmod@gmail.com>  Tue, 29 Dec 2026 12:37:34 +1000
 
