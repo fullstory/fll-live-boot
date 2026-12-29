@@ -83,20 +83,6 @@ setup_displaymanager() {
 				printf '\n[General]\nDisplayServer=%s\n' "${FLL_XTYPE}" >>"${SDDM_CONF}"
 			fi
 			;;
-		slim)
-			# set autologin for $FLL_LIVE_USER to yes
-			if [ "${FLL_AUTOLOGIN}" = "yes" ]; then
-				sed -i	-e "s/^default_user.*/\#FLL\#&/" \
-					-e "s/^\#FLL\#\(default_user[ \t]*${FLL_LIVE_USER}$\)/\1/" \
-					-e "s/^auto_login.*/\#FLL\#&/" \
-					-e "s/^\#FLL\#\(auto_login[ \t]*yes$\)/\1/" \
-						/etc/slim.conf
-				grep -q ^default_user /etc/slim.conf || \
-					printf "default_user\t${FLL_LIVE_USER}\n" >> /etc/slim.conf
-				grep -q ^auto_login /etc/slim.conf || \
-					printf "auto_login\tyes\n" >> /etc/slim.conf
-			fi
-		;;
 		greetd)
 			# uwsm-managed sessions (FLL_DM_SESSION ends in -uwsm) start the
 			# compositor via uwsm; everything else runs its bare command.
@@ -279,7 +265,7 @@ if [ -f "/usr/share/wayland-sessions/${FLL_XSESSION}-uwsm.desktop" ]; then
 fi
 
 # configure displaymanager
-for displaymanager in greetd slim lxdm lightdm gdm3 sddm plasmalogin; do
+for displaymanager in greetd lxdm lightdm gdm3 sddm plasmalogin; do
 	command -v "${displaymanager}" >/dev/null 2>&1 || continue
 	echo "Configuring ${displaymanager}..."
 	setup_displaymanager "${displaymanager}"
