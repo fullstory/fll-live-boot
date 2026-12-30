@@ -1,9 +1,5 @@
-fll-live-boot (20261230.1) UNRELEASED; urgency=medium
+fll-live-boot (20261230.1) unstable; urgency=medium
 
-  [ Stefan Lippers-Hollmann ]
-  * NO RELEASED YET 
-
-  [ Kel Modderman ]
   * fll_desktop: drop slim, no image uses it any more.
 
  -- Kel Modderman <kelvmod@gmail.com>  Wed, 30 Dec 2026 09:42:58 +1000
